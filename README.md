@@ -29,10 +29,14 @@ Web para preparar mochilas de montaña, con un inventario, checklists, registro 
 
 | Despliegue Vercel        | Sin desplegar todavia            
 
+##Estructura del proyecto
+-Boceto movil
+<img width="1344" height="756" alt="BocetoIA_Movil" src="https://github.com/user-attachments/assets/832330d3-e26e-460d-b159-f0f55347386f" />
 
+-Boceto escritorio
+<img width="1344" height="756" alt="BocetoIA_PC" src="https://github.com/user-attachments/assets/8aca2678-94da-40d9-bec2-3e27e63f0ce9" />
 
 ## Declaracion de ia
-
 He usado la ia para:
 
 -Organizar el tiempo
@@ -40,3 +44,4 @@ He usado la ia para:
 -Generacion del logo 
 -Los Bocetos de la web, (los diseñe a mano pero use la ia para que sean mas profesionales)
 -He generado un HTML básico con la ia basándome en las plantillas, he editado el código en base a mi gusto y he añadido comentarios explicando los cambios y que hace cada cosa. 
+-He usado la ia paara crear lo basico del css basandome en la paleta tipografia y las especificaciones del texto, tambnien la he usado para generar comentarios, todo esto a sido revisado por mi y he modificado varios comentarios junto a varias lineas de codigo.
