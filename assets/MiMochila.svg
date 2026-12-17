@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  
+  <g id="monte-k2">
+    
+    <polygon points="36,298 118,176 146,158 200,52 248,144 282,172 364,298" fill="#172334" />
+
+    
+    
+    <polygon points="200,66 150,158 134,172 110,206 138,194 128,224 166,184 196,174 192,150 206,134 192,118 204,96" fill="#FFFFFF" />
+    
+    <polygon points="154,174 164,154 172,158 162,178" fill="#172334" />
+
+    
+    <polygon points="222,126 244,160 232,164 218,140" fill="#FFFFFF" />
+    <polygon points="248,158 276,182 302,226 270,196 272,224 242,190 250,174" fill="#FFFFFF" />
+    <polygon points="242,208 266,228 282,250 254,234 240,224" fill="#FFFFFF" />
+  </g>
+
+  
+  <g id="mochila" stroke="#172334" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    
+    
+    <path d="M142,248 C134,248 130,262 130,285 L130,310 C130,322 138,328 148,328 Z" fill="#6F7C8C" />
+    <path d="M258,248 C266,248 270,262 270,285 L270,310 C270,322 262,328 252,328 Z" fill="#6F7C8C" />
+    
+    <line x1="131" y1="274" x2="144" y2="274" stroke="#172334" stroke-width="3" />
+    <line x1="256" y1="274" x2="269" y2="274" stroke="#172334" stroke-width="3" />
+
+    
+    <rect x="148" y="182" width="104" height="162" rx="22" fill="#6F7C8C" />
+
+    
+    <path d="M148,200 C148,180 162,172 200,172 C238,172 252,180 252,200 L252,216 C234,206 166,206 148,216 Z" fill="#2563EB" />
+    
+    <path d="M156,177 C168,173 184,172 200,172 C216,172 232,173 244,177 L244,186 L156,186 Z" fill="#6F7C8C" />
+
+    
+    <path d="M148,200 C148,186 154,178 164,176 L160,210 L148,216 Z" fill="#6F7C8C" />
+    <path d="M252,200 C252,186 246,178 236,176 L240,210 L252,216 Z" fill="#6F7C8C" />
+
+    
+    <path d="M170,224 C178,220 222,220 230,224 L230,290 C230,300 222,306 200,306 C178,306 170,300 170,290 Z" fill="#2563EB" />
+
+    
+    <path d="M148,314 C148,308 170,304 200,304 C230,304 252,308 252,314 L252,326 C252,338 236,346 200,346 C164,346 148,338 148,326 Z" fill="#6F7C8C" />
+    <path d="M156,320 C156,312 174,308 200,308 C226,308 244,312 244,320 L244,332 C244,340 226,344 200,344 C174,344 156,340 156,332 Z" fill="#2563EB" />
+    
+    <path d="M158,318 C172,313 228,313 242,318" fill="none" stroke="#172334" stroke-width="3" />
+    <line x1="196" y1="315" x2="194" y2="324" stroke="#172334" stroke-width="3" />
+    <line x1="204" y1="315" x2="206" y2="324" stroke="#172334" stroke-width="3" />
+
+    
+    <rect x="174" y="168" width="9" height="22" rx="2" fill="#6F7C8C" stroke-width="2.5" />
+    <rect x="172" y="175" width="13" height="8" rx="1.5" fill="#CBD5E1" stroke-width="2" />
+    <rect x="217" y="168" width="9" height="22" rx="2" fill="#6F7C8C" stroke-width="2.5" />
+    <rect x="215" y="175" width="13" height="8" rx="1.5" fill="#CBD5E1" stroke-width="2" />
+
+    
+    <path d="M164,212 L160,296" fill="none" stroke="#6F7C8C" stroke-width="6" />
+    <path d="M164,212 L160,296" fill="none" stroke="#172334" stroke-width="2" />
+    <rect x="155" y="220" width="13" height="12" rx="2" fill="#CBD5E1" stroke-width="2" />
+
+    <path d="M236,212 L240,296" fill="none" stroke="#6F7C8C" stroke-width="6" />
+    <path d="M236,212 L240,296" fill="none" stroke="#172334" stroke-width="2" />
+    <rect x="232" y="220" width="13" height="12" rx="2" fill="#CBD5E1" stroke-width="2" />
+
+    
+    <rect x="172" y="308" width="8" height="36" rx="2" fill="#6F7C8C" stroke-width="2.5" />
+    <rect x="170" y="318" width="12" height="9" rx="1.5" fill="#CBD5E1" stroke-width="2" />
+
+    <rect x="220" y="308" width="8" height="36" rx="2" fill="#6F7C8C" stroke-width="2.5" />
+    <rect x="218" y="318" width="12" height="9" rx="1.5" fill="#CBD5E1" stroke-width="2" />
+  </g>
+</svg>
