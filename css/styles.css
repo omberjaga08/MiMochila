@@ -1,0 +1,404 @@
+/* Paleta del modo claro */
+:root {
+  --color-texto: #263238;
+  --color-fondo: #eceff1;
+  --color-superficie: #ffffff;
+  --color-primario: #2e7d32;
+  --color-secundario: #66bb6a;
+  --color-acento: #ff9800;
+
+  /* Texto de los botones */
+  --color-sobre-primario: #ffffff;
+  --color-sobre-acento: #263238;
+  --color-error: #c62828;
+
+  --fuente-titulos: "JetBrains Mono", monospace;
+  --fuente-texto: "Open Sans", sans-serif;
+
+  --espacio-s: 0.5rem;
+  --espacio-m: 1rem;
+  --espacio-l: 1.5rem;
+  --radio: 0.5rem;
+  --sombra: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.15);
+  --transicion: 0.2s ease;
+}
+
+/* Paleta del modo oscuro, El js cambiara el body a oscuro cuando se seleccione */
+body.oscuro {
+  color-scheme: dark;
+  --color-texto: #eceff1;
+  --color-fondo: #263238;
+  --color-superficie: #37474f;
+  --color-primario: #80d084;
+
+  --color-sobre-primario: #263238;
+  --color-error: #ef9a9a;
+}
+
+/* Colores derivados de la paleta (se calculan en cada modo) */
+:root,
+body.oscuro {
+  --color-borde: color-mix(in srgb, var(--color-texto) 30%, transparent);
+  --color-primario-claro: color-mix(in srgb, var(--color-primario) 18%, var(--color-superficie));
+}
+
+/* Quito márgenes por defecto y hago que el padding no aumente el ancho */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Para que el atributo hidden siempre oculte el elemento (evitar bugs) */
+[hidden] {
+  display: none !important;
+}
+
+/* Estilo general (el que se usa si no se define otro) */
+body {
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  transition: background-color var(--transicion), color var(--transicion);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulos);
+  line-height: 1.3;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.125rem; }
+
+a {
+  color: var(--color-primario);
+}
+
+/* Contorno visible en los botones cuando lo seleccionas */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 0.1875rem solid var(--color-acento);
+  outline-offset: 0.125rem;
+}
+
+/* Edita el logo y el menu */
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-s);
+  padding: var(--espacio-s) var(--espacio-m);
+  background-color: var(--color-superficie);
+  border-bottom: 0.0625rem solid var(--color-borde);
+}
+
+/* Logo con enlace al inicio */
+.logo-enlace {
+  display: inline-flex;
+  min-width: 3rem;
+  min-height: 3rem;
+}
+
+.logo {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Menu de navegacion */
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-s);
+}
+
+.menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 var(--espacio-m);
+  color: var(--color-texto);
+  text-decoration: none;
+  border-bottom: 0.1875rem solid transparent;
+  transition: background-color var(--transicion), border-color var(--transicion);
+}
+
+.menu a:hover {
+  background-color: var(--color-primario-claro);
+}
+
+/* Enlace de la página en la que estoy */
+.menu a[aria-current="page"] {
+  font-weight: 700;
+  border-bottom-color: var(--color-acento);
+}
+
+/* Menu principal*/
+main {
+  display: grid;
+  gap: var(--espacio-l);
+  width: 100%;
+  max-width: 75rem;
+  margin-inline: auto;
+  padding: var(--espacio-m);
+}
+
+main > section {
+  display: grid;
+  gap: var(--espacio-s);
+  align-content: start;
+}
+
+/* Tarjetas, las que usan inicio, mochilas y rutas */
+.tarjeta,
+.mochila,
+.ruta {
+  display: block;
+  padding: var(--espacio-m);
+  color: var(--color-texto);
+  text-decoration: none;
+  background-color: var(--color-superficie);
+  border: 0.0625rem solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  transition: transform var(--transicion), border-color var(--transicion);
+}
+
+/* Al pasar el ratón la tarjeta se eleva y el borde se pone naranja */
+a.tarjeta:hover,
+a.tarjeta:focus-visible,
+.mochila:hover,
+.ruta:hover {
+  transform: translateY(-0.125rem);
+  border-color: var(--color-acento);
+}
+
+/* Botones tamaño táctil mínimo de 48px */
+button {
+  min-width: 3rem;
+  min-height: 3rem;
+  padding: 0 var(--espacio-m);
+  font: inherit;
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  border: 0.0625rem solid var(--color-borde);
+  border-radius: var(--radio);
+  cursor: pointer;
+  transition: background-color var(--transicion), transform var(--transicion);
+}
+
+button:hover {
+  background-color: var(--color-primario-claro);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* Botones principales en verde; al pasar el ratón, naranja */
+button[type="submit"],
+#btn-nueva-mochila {
+  color: var(--color-sobre-primario);
+  font-weight: 700;
+  background-color: var(--color-primario);
+  border-color: var(--color-primario);
+}
+
+button[type="submit"]:hover,
+#btn-nueva-mochila:hover {
+  color: var(--color-sobre-acento);
+  background-color: var(--color-acento);
+  border-color: var(--color-acento);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-eliminar {
+  color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+/* Botón de tema, la luna en modo claro y sol en modo oscuro */
+#btn-tema {
+  width: 3rem;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.icono-tema::before {
+  content: "🌙";
+}
+
+body.oscuro .icono-tema::before {
+  content: "☀️";
+}
+
+/* Formularios */
+form {
+  display: grid;
+  gap: var(--espacio-s);
+  max-width: 40rem;
+}
+
+label {
+  display: block;
+  margin-top: var(--espacio-s);
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="search"],
+select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 var(--espacio-s);
+  font: inherit;
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  border: 0.125rem solid var(--color-borde);
+  border-radius: var(--radio);
+  transition: border-color var(--transicion);
+}
+
+/* Estados del campo: enfocado, incorrecto y correcto */
+input:focus,
+select:focus {
+  border-color: var(--color-acento);
+}
+
+input:user-invalid,
+select:user-invalid {
+  border-color: var(--color-error);
+}
+
+input:user-valid,
+select:user-valid {
+  border-color: var(--color-secundario);
+}
+
+fieldset {
+  display: grid;
+  gap: var(--espacio-s);
+  padding: var(--espacio-m);
+  border: 0.0625rem solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+legend {
+  padding: 0 var(--espacio-s);
+  font-weight: 700;
+}
+
+/* Casilla + etiqueta en una fila */
+fieldset div {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-s);
+  min-height: 3rem;
+}
+
+fieldset div label {
+  margin-top: 0;
+  font-weight: 400;
+}
+
+input[type="checkbox"] {
+  width: 1.5rem;
+  height: 1.5rem;
+  accent-color: var(--color-primario);
+}
+
+/* Mensajes que escribirá el JS */
+#mensaje-tiempo,
+#mensaje-mochila,
+#resumen-seleccion {
+  font-weight: 600;
+  color: var(--color-primario);
+}
+
+/* Tablas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-superficie);
+}
+
+caption {
+  padding: var(--espacio-s);
+  font-weight: 700;
+  text-align: left;
+}
+
+th,
+td {
+  padding: var(--espacio-s);
+  text-align: left;
+  border-bottom: 0.0625rem solid var(--color-borde);
+}
+
+th {
+  background-color: var(--color-primario-claro);
+}
+
+tbody tr:hover {
+  background-color: var(--color-primario-claro);
+}
+
+/* ===== FOOTER ===== */
+.pie {
+  margin-top: var(--espacio-l);
+  padding: var(--espacio-m);
+  text-align: center;
+  font-size: 0.875rem;
+  background-color: var(--color-superficie);
+  border-top: 0.0625rem solid var(--color-borde);
+}
+
+/* ===== ESCRITORIO ===== */
+/* Primero diseño el móvil y aquí lo adapto a pantallas grandes */
+@media (min-width: 48rem) {
+  main {
+    padding: var(--espacio-l);
+  }
+
+  .cabecera {
+    padding: var(--espacio-s) var(--espacio-l);
+  }
+}
+
