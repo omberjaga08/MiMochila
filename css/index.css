@@ -1,0 +1,194 @@
+/* Boton de cambiar de tema */
+.cabecera {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 10;
+  background-color: transparent;
+  border-bottom: 0;
+}
+
+
+/* Titulo y logo sin efectos */
+.portada {
+  justify-items: center;
+  text-align: center;
+}
+
+.portada img {
+  width: min(95%, 44rem);
+}
+
+
+/* Botones que te llevan a las otras paginas */
+.accesos {
+  display: grid;
+  gap: var(--espacio-m);
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* En pantallas grandes, tres columnas */
+@media (min-width: 48rem) {
+  .accesos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* colores para los botones */
+.accesos .tarjeta {
+  color: var(--color-sobre-tarjeta);
+  background-color: var(--color-tarjeta);
+  border-color: var(--color-tarjeta);
+}
+
+.accesos .tarjeta:nth-child(1) {
+  --color-tarjeta: var(--color-primario);
+  --color-sobre-tarjeta: var(--color-sobre-primario);
+}
+
+.accesos .tarjeta:nth-child(2) {
+  --color-tarjeta: var(--color-secundario);
+  --color-sobre-tarjeta: var(--color-sobre-acento);
+}
+
+.accesos .tarjeta:nth-child(3) {
+  --color-tarjeta: var(--color-acento);
+  --color-sobre-tarjeta: var(--color-sobre-acento);
+}
+
+
+/* Logo en grande y los botones sin opacidad, al deslizar los botones "empujan el logo" y se muestran */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    /* Altura del pie y recorrido de scroll para el efecto */
+    body {
+      --alto-pie: 3.5rem;
+      min-height: 200svh;
+    }
+
+    /* La escena ocupa la pantalla menos el pie, que queda fijo abajo */
+    main {
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: calc(100svh - var(--alto-pie));
+    }
+
+main::after {
+  content: "";
+  position: absolute;
+  bottom: var(--espacio-l);
+  left: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-left: -1.25rem;
+  border-right: 0.375rem solid var(--color-acento);
+  border-bottom: 0.375rem solid var(--color-acento);
+  rotate: 45deg;
+  animation:
+    rebotar-flecha 1.6s ease-in-out infinite,
+    ocultar-flecha 1ms linear both;
+  animation-timeline: auto, scroll(root);
+  animation-range: normal, 0 15svh;
+}
+
+@keyframes rebotar-flecha {
+  50% {
+    translate: 0rem 0.75rem;
+  }
+}
+
+
+    @keyframes rebotar-flecha {
+      50% {
+        translate: 0rem 0.5rem;
+      }
+    }
+
+    @keyframes ocultar-flecha {
+      to {
+        opacity: 0;
+      }
+    }
+
+    .portada {
+      --logo-final: max(8rem, calc(100svh - 37.5rem));
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+      min-height: 0;
+    }
+
+    /* El logo ocupa todo el espacio libre debajo de el título y la frase */
+    .portada img {
+      order: 3;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      max-width: 60rem;
+      object-fit: contain;
+      animation: encoger-logo linear both;
+      animation-duration: 1ms; /* necesario en Firefox */
+      animation-timeline: scroll(root);
+      animation-range: 0 60svh;
+    }
+
+    @keyframes encoger-logo {
+      from {
+        max-height: calc(100svh - 16rem);
+      }
+      to {
+        max-height: var(--logo-final);
+      }
+    }
+
+    /* Botones abajo y ocupan el espacio */
+    .accesos {
+      position: absolute;
+      inset-inline: var(--espacio-m);
+      bottom: var(--espacio-m);
+      z-index: 1;
+    }
+
+    .tarjeta {
+      transform-origin: bottom center;
+      animation: crecer-tarjeta linear both;
+      animation-duration: 1ms;
+      animation-timeline: scroll(root);
+      animation-range: 0 60svh;
+    }
+
+    @keyframes crecer-tarjeta {
+      from {
+        opacity: 0;
+        scale: 0.2;
+        visibility: hidden;
+      }
+      to {
+        opacity: 1;
+        scale: 1;
+        visibility: visible;
+      }
+    }
+
+    /* El pie no se mezcla con los botones */
+    .pie {
+      position: fixed;
+      inset: auto 0 0 0;
+      display: grid;
+      place-items: center;
+      height: var(--alto-pie);
+      margin-top: 0;
+      padding-block: 0;
+    }
+
+    @media (min-width: 48rem) {
+      .portada {
+        --logo-final: max(10rem, calc(100svh - 25.5rem));
+      }
+    }
+  }
+}

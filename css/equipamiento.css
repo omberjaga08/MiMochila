@@ -1,0 +1,97 @@
+/* Elegir la mochila */
+#lista-mochilas {
+  display: grid;
+  gap: var(--espacio-m);
+}
+
+/* Separación de los botones de cada mochila */
+.mochila button {
+  margin: var(--espacio-s) var(--espacio-s) 0 0;
+}
+
+#total-mochilas,
+#total-items,
+#total-peso {
+  font-weight: 700;
+}
+
+details {
+  padding: var(--espacio-s);
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  cursor: pointer;
+}
+
+/* Nueva mochila */
+dialog {
+  width: min(92vw, 42rem);
+  max-height: 90vh;
+  padding: var(--espacio-m);
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  border: 0.0625rem solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+/* Fondo oscuro detrás de la ventana */
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+#form-mochila {
+  position: relative;
+  max-width: none;
+}
+
+/* Botón de cerrar arriba a la derecha */
+#btn-cerrar-modal {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+/* Inventario desplazable si hay mucho material */
+#inventario {
+  max-height: 15rem;
+  overflow-y: auto;
+}
+
+#inventario li {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-s);
+  min-height: 3rem;
+}
+
+#inventario li label {
+  margin-top: 0;
+  font-weight: 400;
+}
+
+/* escritorio */
+@media (min-width: 48rem) {
+  /* El inventario en dos columnas */
+  #inventario {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--espacio-m);
+  }
+}
+
+@media (min-width: 64rem) {
+  /* Añadir equipo a la izquierda y la tabla a la derecha */
+  main {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  /* Título y mochilas ocupan todo el ancho */
+  main > h1,
+  #configurar-mochilas {
+    grid-column: 1 / -1;
+  }
+}

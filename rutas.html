@@ -7,6 +7,8 @@
   <title>Mi Mochila | Rutas</title>
   <link rel="icon" type="image/svg+xml" href="assets/MiMochila.svg">
   <link rel="stylesheet" href="css/styles.css">
+    <!-- Esta linea cambia el estilo usando rutas.css, es muy importante que vaya despues de styles.css -->
+  <link rel="stylesheet" href="css/rutas.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -21,8 +23,9 @@
         <li><a href="rutas.html" aria-current="page">Rutas</a></li>
       </ul>
     </nav>
+    <!-- Cambiamos el boton para añadir un icono de luna y sol-->
     <button type="button" id="btn-tema" aria-label="Cambiar entre modo claro y oscuro">
-      Modo oscuro
+  <span class="icono-tema" aria-hidden="true"></span>
     </button>
   </header>
 

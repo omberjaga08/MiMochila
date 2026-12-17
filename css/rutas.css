@@ -1,0 +1,23 @@
+/* ===== FILTROS ===== */
+/* Buscador y filtro por mochila */
+#filtros {
+  max-width: 40rem;
+}
+
+/* ===== LISTA DE RUTAS ===== */
+/* Una columna en móvil */
+#lista-rutas {
+  display: grid;
+  gap: var(--espacio-m);
+}
+
+#lista-rutas > h2 {
+  grid-column: 1 / -1;
+}
+
+/* En escritorio, tres columnas */
+@media (min-width: 48rem) {
+  #lista-rutas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

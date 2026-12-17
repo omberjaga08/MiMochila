@@ -6,13 +6,16 @@
   <meta name="description" content="Mi Mochila: organiza tu equipamiento y registra tus salidas de montaña.">
   <title>Mi Mochila | Menú principal</title>
   <link rel="stylesheet" href="css/styles.css">
+  <!-- Esta linea cambia el estilo usando index.css, es muy importante que vaya despues de styles.css -->
+  <link rel="stylesheet" href="css/index.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
 <!-- header, solo contiene el boton para cambiar el modo de claro a oscuro y viceversa-->
   <header class="cabecera">
+    <!-- Cambiamos el boton para añadir un icono de luna y sol-->
     <button type="button" id="btn-tema" aria-label="Cambiar entre modo claro y oscuro">
-      Modo oscuro
+  <span class="icono-tema" aria-hidden="true"></span>
     </button>
   </header>
 <!-- Añadir el logo y añadir un texto descriptivo-->
@@ -24,7 +27,6 @@
     </section>
 
     <section class="accesos" aria-labelledby="titulo-accesos">
-      <h2 id="titulo-accesos">¿Qué quieres hacer?</h2>
       <a class="tarjeta" href="registro.html">
         <h3>Registro</h3>
         <p>Elige tu mochila, revisa la checklist y guarda los detalles de la salida.</p>
