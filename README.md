@@ -35,8 +35,8 @@ Web para preparar mochilas de montaña, con un inventario, checklists, registro 
 
 He usado la ia para:
 
-Organizar el tiempo
-Planificacion de los commit
-Generacion del logo 
-Los Bocetos de la web, (los diseñe a mano pero use la ia para que sean mas profesionales)
-He generado un HTML básico con la ia basándome en las plantillas, he editado el código en base a mi gusto y he añadido comentarios explicando los cambios y que hace cada cosa. 
+-Organizar el tiempo
+-Planificacion de los commit
+-Generacion del logo 
+-Los Bocetos de la web, (los diseñe a mano pero use la ia para que sean mas profesionales)
+-He generado un HTML básico con la ia basándome en las plantillas, he editado el código en base a mi gusto y he añadido comentarios explicando los cambios y que hace cada cosa. 
