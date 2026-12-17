@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mi Mochila: organiza tu equipamiento y registra tus salidas de montaña.">
+  <title>Mi Mochila | Menú principal</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+<!-- header, solo contiene el boton para cambiar el modo de claro a oscuro y viceversa-->
+  <header class="cabecera">
+    <button type="button" id="btn-tema" aria-label="Cambiar entre modo claro y oscuro">
+      Modo oscuro
+    </button>
+  </header>
+<!-- Añadir el logo y añadir un texto descriptivo-->
+  <main>
+    <section class="portada">
+      <img src="assets/MiMochila.svg" alt="Logotipo de Mi Mochila: una mochila delante de dos montañas">
+      <h1>Mi Mochila</h1>
+      <p>Prepara tu mochila, apunta tus salidas y consulta el tiempo antes de salir al monte.</p>
+    </section>
+
+    <section class="accesos" aria-labelledby="titulo-accesos">
+      <h2 id="titulo-accesos">¿Qué quieres hacer?</h2>
+      <a class="tarjeta" href="registro.html">
+        <h3>Registro</h3>
+        <p>Elige tu mochila, revisa la checklist y guarda los detalles de la salida.</p>
+      </a>
+      <a class="tarjeta" href="equipamiento.html">
+        <h3>Mi equipamiento</h3>
+        <p>Añade material con su peso y categoría, y búscalo cuando lo necesites.</p>
+      </a>
+      <a class="tarjeta" href="rutas.html">
+        <h3>Mis rutas</h3>
+        <p>Consulta las salidas que has guardado, con fecha, mochila y tiempo.</p>
+      </a>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>&copy; 2026 Mi Mochila.</p>
+  </footer>
+</body>
+</html>

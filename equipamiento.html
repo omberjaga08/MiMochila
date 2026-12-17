@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gestiona tu material de montaña y configura tus mochilas.">
+  <title>Mi Mochila | Equipamiento</title>
+  <link rel="icon" type="image/svg+xml" href="assets/MiMochila.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <a href="index.html" class="logo-enlace">
+    <img src="assets/MiMochila.svg" alt="Mi Mochila, ir al inicio" class="logo" width="48" height="48">
+    </a>
+    <nav class="menu" aria-label="Navegación principal">
+      <ul>
+        <li><a href="registro.html">Registro</a></li>
+        <li><a href="equipamiento.html" aria-current="page">Equipamiento</a></li>
+        <li><a href="rutas.html">Rutas</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="btn-tema" aria-label="Cambiar entre modo claro y oscuro">
+      Modo oscuro
+    </button>
+  </header>
+
+  <main>
+    <!-- Aqui se añadira el equipamiento que tienes y que luego servira para la checklist y configurar las mochilas-->
+    <h1>Mi equipamiento</h1>
+
+    <section id="anadir-equipo">
+      <h2>Añadir equipo</h2>
+      <form id="form-equipo">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" required minlength="2">
+
+        <label for="peso">Peso (g)</label>
+        <input type="number" id="peso" name="peso" min="1" max="20000" required>
+
+        <label for="categoria">Categoría</label>
+        <select id="categoria" name="categoria" required>
+          <option value="">Selecciona una categoría</option>
+          <option value="dormir">Dormir</option>
+          <option value="andar">Andar</option>
+          <option value="cocina">Cocina</option>
+          <option value="ropa">Ropa</option>
+          <option value="salud">Salud</option>
+          <option value="iluminacion">Iluminación</option>
+        </select>
+
+        <button type="submit" id="btn-anadir">Añadir</button>
+      </form>
+    </section>
+
+    <section id="lista-equipo">
+        <!-- Aqui se mostrara todo el material añadido, podras modificar o borrar el equipamiento-->
+      <h2>Mi material</h2>
+
+      <label for="buscador">Buscar material</label>
+      <input type="search" id="buscador" name="buscador" placeholder="Escribe un nombre">
+
+      <table id="tabla-equipo">
+        <caption>Material guardado</caption>
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col">Categoría</th>
+            <th scope="col">Peso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <!-- Estos son ejemplos hasta que funcione el js-->
+            <td>Saco de dormir</td>
+            <td>Dormir</td>
+            <td>420 g</td>
+          </tr>
+          <tr>
+            <td>Esterilla inflable</td>
+            <td>Dormir</td>
+            <td>380 g</td>
+          </tr>
+          <tr>
+            <td>Hornillo camping</td>
+            <td>Cocina</td>
+            <td>190 g</td>
+          </tr>
+          <tr>
+            <td>Frontal LED</td>
+            <td>Iluminación</td>
+            <td>95 g</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="configurar-mochilas">
+      <h2>Configurar mochilas</h2>
+      <p>Tus mochilas guardadas (<span id="total-mochilas">3</span> disponibles)</p>
+<!-- Aqui se abrira una configuracion para crear una mochila nueva seleccionando equipamiento anteriormente creado -->
+      <button type="button" id="btn-nueva-mochila">+ Nueva mochila</button>
+      <p id="mensaje-mochila" aria-live="polite"></p>
+<!-- Aqui podras ver todas tus mochilas y modificarlas borrarlas o ver la checklist-->
+      <div id="lista-mochilas">
+        <article class="mochila">
+          <h3>Caminata (Ligera)</h3>
+          <p>Capacidad: 25 L | Peso base: 750 g</p>
+          <p>6 elementos | Peso total: 2,8 kg</p>
+          <button type="button" class="btn-modificar">Modificar</button>
+          <button type="button" class="btn-checklist">Ver checklist</button>
+          <button type="button" class="btn-eliminar">Eliminar</button>
+        </article>
+
+        <article class="mochila">
+          <h3>Vivac Verano</h3>
+          <p>Capacidad: 50 L | Peso base: 1.400 g</p>
+          <p>14 elementos | Peso total: 8,4 kg</p>
+          <button type="button" class="btn-modificar">Modificar</button>
+          <button type="button" class="btn-checklist">Ver checklist</button>
+          <button type="button" class="btn-eliminar">Eliminar</button>
+        </article>
+
+        <article class="mochila">
+          <h3>Vivac Invierno</h3>
+          <p>Capacidad: 65 L | Peso base: 1.800 g</p>
+          <p>19 elementos | Peso total: 12,1 kg</p>
+          <button type="button" class="btn-modificar">Modificar</button>
+          <button type="button" class="btn-checklist">Ver checklist</button>
+          <button type="button" class="btn-eliminar">Eliminar</button>
+        </article>
+      </div>
+    </section>
+<!-- Esto sera la parte para crear las mochilas, no estara disponible hasat el js-->
+    <dialog id="modal-mochila" aria-labelledby="titulo-modal">
+      <form id="form-mochila" method="dialog">
+        <h2 id="titulo-modal">Crear nueva mochila</h2>
+        <button type="button" id="btn-cerrar-modal" aria-label="Cerrar ventana">X</button>
+
+        <label for="nombre-mochila">Nombre de la mochila</label>
+        <input type="text" id="nombre-mochila" name="nombre-mochila"
+               placeholder="Ej: Caminata, Vivac de invierno" required minlength="3">
+
+        <label for="capacidad-mochila">Capacidad (L)</label>
+        <input type="number" id="capacidad-mochila" name="capacidad-mochila" min="10" max="100" required>
+
+        <label for="peso-base">Peso base de la mochila (g)</label>
+        <input type="number" id="peso-base" name="peso-base" min="100" max="5000" required>
+
+        <fieldset>
+          <legend>Equipamiento disponible (selecciona para añadir)</legend>
+
+          <label for="buscar-inventario">Buscar en tu inventario</label>
+          <input type="search" id="buscar-inventario" name="buscar-inventario" placeholder="Escribe un nombre">
+
+          <label for="filtro-categoria">Categoría</label>
+          <select id="filtro-categoria" name="filtro-categoria">
+            <option value="">Todas las categorías</option>
+            <option value="dormir">Dormir</option>
+            <option value="cocina">Cocina</option>
+            <option value="iluminacion">Iluminación</option>
+            <option value="salud">Salud</option>
+            <option value="ropa">Ropa</option>
+          </select>
+
+          <ul id="inventario">
+            <li data-categoria="dormir">
+              <input type="checkbox" id="eq-saco" name="equipo" value="saco" data-peso="420">
+              <label for="eq-saco">Saco de dormir - Dormir (420 g)</label>
+            </li>
+            <li data-categoria="dormir">
+              <input type="checkbox" id="eq-esterilla" name="equipo" value="esterilla" data-peso="380">
+              <label for="eq-esterilla">Esterilla inflable - Dormir (380 g)</label>
+            </li>
+            <li data-categoria="cocina">
+              <input type="checkbox" id="eq-hornillo" name="equipo" value="hornillo" data-peso="190">
+              <label for="eq-hornillo">Hornillo camping - Cocina (190 g)</label>
+            </li>
+            <li data-categoria="iluminacion">
+              <input type="checkbox" id="eq-frontal" name="equipo" value="frontal" data-peso="95">
+              <label for="eq-frontal">Frontal LED - Iluminación (95 g)</label>
+            </li>
+            <li data-categoria="salud">
+              <input type="checkbox" id="eq-botiquin" name="equipo" value="botiquin" data-peso="150">
+              <label for="eq-botiquin">Botiquín básico - Salud (150 g)</label>
+            </li>
+            <li data-categoria="ropa">
+              <input type="checkbox" id="eq-chaqueta" name="equipo" value="chaqueta" data-peso="320">
+              <label for="eq-chaqueta">Chaqueta impermeable - Ropa (320 g)</label>
+            </li>
+          </ul>
+
+          <p id="resumen-seleccion" aria-live="polite">
+            Total: <span id="total-items">0</span> ítems seleccionados |
+            Peso estimado del equipo: <span id="total-peso">0</span> g
+          </p>
+        </fieldset>
+
+        <button type="button" id="btn-cancelar">Cancelar</button>
+        <button type="submit" id="btn-guardar-mochila">Crear y guardar mochila</button>
+      </form>
+    </dialog>
+  </main>
+
+  <footer class="pie">
+    <p>&copy; 2026 Mi Mochila. Proyecto académico M04.</p>
+  </footer>
+</body>
+</html>

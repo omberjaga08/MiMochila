@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consulta las salidas de montaña que has guardado.">
+  <title>Mi Mochila | Rutas</title>
+  <link rel="icon" type="image/svg+xml" href="assets/MiMochila.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <a href="index.html" class="logo-enlace">
+    <img src="assets/MiMochila.svg" alt="Mi Mochila, ir al inicio" class="logo" width="48" height="48">
+    </a>
+    <nav class="menu" aria-label="Navegación principal">
+      <ul>
+        <li><a href="registro.html">Registro</a></li>
+        <li><a href="equipamiento.html">Equipamiento</a></li>
+        <li><a href="rutas.html" aria-current="page">Rutas</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="btn-tema" aria-label="Cambiar entre modo claro y oscuro">
+      Modo oscuro
+    </button>
+  </header>
+
+  <main>
+    <h1>Mis rutas</h1>
+<!-- Aqui se podran buscar rutas, una ayuda por si tienes muchas, tambien se podra filtrar por mochilas usadas, 
+ aunque borres o modifiques la mochila en este filtro se guardara la mochila usada al guardar la ruta-->
+    <section id="filtros">
+      <h2>Buscar rutas</h2>
+      <label for="buscador-rutas">Buscar</label>
+      <input type="search" id="buscador-rutas" name="buscador-rutas" placeholder="Escribe un lugar">
+
+      <label for="filtro-mochila">Filtrar por mochila</label>
+      <select id="filtro-mochila" name="filtro-mochila">
+        <option value="">Todas las mochilas</option>
+        <option value="mochila-dia">Mochila de día</option>
+        <option value="mochila-travesia">Mochila de travesía</option>
+      </select>
+    </section>
+<!-- Aqui se mostraran las rutas guardadas de momento pondre uno de ejemplo-->
+    <section id="lista-rutas">
+      <h2>Salidas guardadas</h2>
+      <article class="ruta">
+        <h3>Goriz</h3>
+        <p>Fecha: 14/06/2026</p>
+        <p>Mochila: Mochila de travesía</p>
+        <p>Tiempo: 24 °C</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>&copy; 2026 Mi Mochila. Proyecto académico M04.</p>
+  </footer>
+</body>
+</html>
