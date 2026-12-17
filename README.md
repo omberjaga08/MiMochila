@@ -1,6 +1,7 @@
 # MiMochila
 Web para preparar mochilas de montaña, con un inventario, checklists, registro de salidas y prevision del tiempo. (HTML, CSS y JS).
 
+
 ## Tabla de planificacion 
 | Requisitos               | Respuesta del alumno                                                                                                                                                                                
 
@@ -45,3 +46,6 @@ He usado la ia para:
 -Los Bocetos de la web, (los diseñe a mano pero use la ia para que sean mas profesionales)
 -He generado un HTML básico con la ia basándome en las plantillas, he editado el código en base a mi gusto y he añadido comentarios explicando los cambios y que hace cada cosa. 
 -He usado la ia paara crear lo basico del css basandome en la paleta tipografia y las especificaciones del texto, tambnien la he usado para generar comentarios, todo esto a sido revisado por mi y he modificado varios comentarios junto a varias lineas de codigo.
+--Obtener propuestas de código CSS y de comentarios, que después he revisado y adaptado.
+- Organizar los estilos en un archivo general y uno por página.
+- Resolver problemas de diseño en móvil y escritorio, como la cabecera y la separación de secciones(todo revisado por mi).
