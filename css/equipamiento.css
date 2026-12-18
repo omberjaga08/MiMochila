@@ -95,3 +95,25 @@ dialog::backdrop {
     grid-column: 1 / -1;
   }
 }
+/* En móvil, la tabla se desplaza si supera este alto */
+.tabla-equipo-scroll {
+  min-width: 0;
+  max-height: 18rem;
+  overflow: auto;
+}
+
+/* En PC, el formulario de la izquierda marca el alto de la fila */
+@media (min-width: 64rem) {
+  #lista-equipo {
+    min-width: 0;
+    grid-template-rows: auto auto auto auto minmax(0, 1fr);
+    align-content: stretch;
+  }
+
+  .tabla-equipo-scroll {
+  min-width: 0;
+  max-height: 18rem;
+  overflow: auto;
+  contain: none;
+}
+}

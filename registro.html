@@ -2,23 +2,30 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <script src="js/main.js" defer></script>
-  <script src="js/datos.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Registra una salida de montaña con tu mochila y su checklist.">
   <title>Mi Mochila | Registro</title>
+
   <link rel="icon" type="image/svg+xml" href="assets/MiMochila.svg">
+
+  <!-- Estilos comunes: paleta, fondo de montañas y pie de página -->
   <link rel="stylesheet" href="css/styles.css">
-    <!-- Esta linea cambia el estilo usando registro.css, es muy importante que vaya despues de styles.css -->
+  <!-- Estilos del formulario y de la checklist -->
   <link rel="stylesheet" href="css/registro.css">
+
   <script src="js/main.js" defer></script>
+  <script src="js/datos.js" defer></script>
 </head>
 <body>
-    <!-- Header con el logo para volver al inicio -->
   <header class="cabecera">
     <a href="index.html" class="logo-enlace">
-    <img src="assets/MiMochila.svg" alt="Mi Mochila, ir al inicio" class="logo" width="48" height="48">
+      <img src="assets/MiMochila.svg"
+           alt="Mi Mochila, ir al inicio"
+           class="logo"
+           width="48"
+           height="48">
     </a>
+
     <nav class="menu" aria-label="Navegación principal">
       <ul>
         <li><a href="registro.html" aria-current="page">Registro</a></li>
@@ -26,9 +33,9 @@
         <li><a href="rutas.html">Rutas</a></li>
       </ul>
     </nav>
-    <!-- Cambiamos el boton para añadir un icono de luna y sol-->
+
     <button type="button" id="btn-tema" aria-label="Cambiar entre modo claro y oscuro">
-  <span class="icono-tema" aria-hidden="true"></span>
+      <span class="icono-tema" aria-hidden="true"></span>
     </button>
   </header>
 
@@ -37,9 +44,9 @@
     <p>Elige tu mochila, marca lo que llevas y apunta los detalles de la salida.</p>
 
     <form id="form-registro">
-        <!-- De momento he puesto mochilas falsas hasta que añada el js -->
       <section>
         <h2>Mochila activa</h2>
+
         <label for="mochila">Mochila</label>
         <select id="mochila" name="mochila" required>
           <option value="">Selecciona una mochila</option>
@@ -50,21 +57,25 @@
 
       <section>
         <h2>Checklist</h2>
-        <!-- Checklist provisional que se actualizara con el equipamiento de la mochila que tu elijas -->
+
         <fieldset>
           <legend>Material que llevo</legend>
+
           <div>
             <input type="checkbox" id="check-agua" name="checklist" value="agua">
             <label for="check-agua">Agua</label>
           </div>
+
           <div>
             <input type="checkbox" id="check-comida" name="checklist" value="comida">
             <label for="check-comida">Comida</label>
           </div>
+
           <div>
             <input type="checkbox" id="check-ropa" name="checklist" value="ropa">
             <label for="check-ropa">Ropa de abrigo</label>
           </div>
+
           <div>
             <input type="checkbox" id="check-botiquin" name="checklist" value="botiquin">
             <label for="check-botiquin">Botiquín</label>
@@ -73,11 +84,11 @@
       </section>
 
       <section>
-        <!-- Todo esto se guardara para la pagina de rutas junto a la mochila seleccionada -->
         <h2>Detalles de salida</h2>
 
         <label for="lugar">Lugar</label>
-        <input type="text" id="lugar" name="lugar" placeholder="Ej: Goriz" required minlength="3">
+        <input type="text" id="lugar" name="lugar"
+               placeholder="Ej: Goriz" required minlength="3">
 
         <label for="fecha">Fecha</label>
         <input type="date" id="fecha" name="fecha" required>

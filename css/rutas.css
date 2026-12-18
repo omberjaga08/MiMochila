@@ -20,4 +20,14 @@
   #lista-rutas {
     grid-template-columns: repeat(3, 1fr);
   }
+/* Nombres de las rutas: verde según el tema */
+#lista-rutas .ruta h3 {
+  color: var(--color-primario);
+}
+
+/* Desplazamiento dentro de la lista de material */
+#lista-rutas .ruta details :is(ul, ol) {
+  max-height: 12rem;
+  overflow-y: auto;
+}
 }

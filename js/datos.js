@@ -12,18 +12,110 @@
     iluminacion: "Iluminación"
   };
 
-  const inicial = {
-    material: [
-      { id: "saco", nombre: "Saco de dormir", categoria: "dormir", peso: 420 },
-      { id: "esterilla", nombre: "Esterilla inflable", categoria: "dormir", peso: 380 },
-      { id: "hornillo", nombre: "Hornillo camping", categoria: "cocina", peso: 190 },
-      { id: "frontal", nombre: "Frontal LED", categoria: "iluminacion", peso: 95 },
-      { id: "botiquin", nombre: "Botiquín básico", categoria: "salud", peso: 150 },
-      { id: "chaqueta", nombre: "Chaqueta impermeable", categoria: "ropa", peso: 320 }
-    ],
-    mochilas: [],
-    rutas: []
-  };
+const inicial = {
+  material: [
+    { id: "saco", nombre: "Saco de dormir", categoria: "dormir", peso: 420 },
+    { id: "esterilla", nombre: "Esterilla inflable", categoria: "dormir", peso: 380 },
+    { id: "hornillo", nombre: "Hornillo camping", categoria: "cocina", peso: 190 },
+    { id: "frontal", nombre: "Frontal LED", categoria: "iluminacion", peso: 95 },
+    { id: "botiquin", nombre: "Botiquín básico", categoria: "salud", peso: 150 },
+    { id: "chaqueta", nombre: "Chaqueta impermeable", categoria: "ropa", peso: 320 },
+    { id: "agua", nombre: "Botella de agua de 1 L (llena)", categoria: "andar", peso: 1050 },
+    { id: "bastones", nombre: "Bastones de senderismo", categoria: "andar", peso: 460 },
+    { id: "forro", nombre: "Forro polar", categoria: "ropa", peso: 340 },
+    { id: "guantes", nombre: "Guantes de abrigo", categoria: "ropa", peso: 85 },
+    { id: "gorro", nombre: "Gorro de abrigo", categoria: "ropa", peso: 60 },
+    { id: "mapa", nombre: "Mapa de la ruta", categoria: "andar", peso: 40 },
+    { id: "manta", nombre: "Manta térmica", categoria: "salud", peso: 55 },
+    { id: "gafas", nombre: "Gafas de sol", categoria: "salud", peso: 35 },
+    { id: "cazo", nombre: "Cazo de aluminio", categoria: "cocina", peso: 180 }
+  ],
+
+  mochilas: [
+    {
+      id: "demo-dia",
+      nombre: "Mochila de día",
+      capacidad: 25,
+      pesoBase: 750,
+      equipo: ["agua", "frontal", "botiquin", "chaqueta", "gafas"]
+    },
+    {
+      id: "demo-desnivel",
+      nombre: "Mochila para mas de 4000m",
+      capacidad: 32,
+      pesoBase: 1050,
+      equipo: [
+        "agua", "bastones", "frontal", "botiquin", "chaqueta",
+        "forro", "guantes", "gorro", "mapa", "manta", "gafas"
+      ]
+    },
+    {
+      id: "demo-vivac",
+      nombre: "Mochila de vivac",
+      capacidad: 50,
+      pesoBase: 1400,
+      equipo: [
+        "saco", "esterilla", "hornillo", "cazo", "frontal",
+        "agua", "botiquin", "chaqueta", "forro"
+      ]
+    }
+  ],
+
+  // Salidas ficticias para mostrar los filtros y las listas de material.
+  rutas: [
+    {
+      lugar: "Peñalara",
+      fecha: "2026-09-12",
+      hora: "09:00",
+      mochilaId: "demo-desnivel",
+      mochilaNombre: "Mochila para +400 m de desnivel",
+      checklist: [
+        "Botella de agua de 1 L (llena)",
+        "Bastones de senderismo",
+        "Chaqueta impermeable",
+        "Mapa de la ruta"
+      ]
+    },
+    {
+      lugar: "La Maliciosa",
+      fecha: "2026-10-03",
+      hora: "08:30",
+      mochilaId: "demo-desnivel",
+      mochilaNombre: "Mochila para +400 m de desnivel",
+      checklist: [
+        "Botella de agua de 1 L (llena)",
+        "Bastones de senderismo",
+        "Botiquín básico",
+        "Forro polar"
+      ]
+    },
+    {
+      lugar: "El Teide",
+      fecha: "2026-10-24",
+      hora: "08:00",
+      mochilaId: "demo-desnivel",
+      mochilaNombre: "Mochila para mas de 4000m",
+      checklist: [
+        "agua", "bastones", "frontal", "botiquin", "chaqueta",
+        "forro", "guantes", "gorro", "mapa", "manta", "gafas"
+      ]
+    },
+    {
+      lugar: "El Almanzor",
+      fecha: "2026-11-07",
+      hora: "07:30",
+      mochilaId: "demo-vivac",
+      mochilaNombre: "Mochila de vivac",
+      checklist: [
+        "Saco de dormir",
+        "Esterilla inflable",
+        "Hornillo camping",
+        "Frontal LED"
+      ]
+    }
+  ]
+};
+
 
   function mensajeDespues(elemento) {
     const mensaje = document.createElement("p");

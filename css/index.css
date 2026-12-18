@@ -1,4 +1,4 @@
-/* Boton de cambiar de tema */
+/* Botón de cambio de tema */
 .cabecera {
   position: fixed;
   top: 0;
@@ -8,8 +8,87 @@
   border-bottom: 0;
 }
 
+/* Paisaje de Inicio: tonos derivados de la paleta general */
+body {
+  --cielo-arriba: var(--color-superficie);
+  --cielo-centro: var(--color-fondo);
+  --cielo-abajo: color-mix(
+    in srgb, var(--color-fondo) 86%, var(--color-primario)
+  );
+  --luz-portada: var(--color-superficie);
+  --montana-lejana: color-mix(
+    in srgb, var(--color-fondo) 78%, var(--color-primario)
+  );
+  --montana-cercana: color-mix(
+    in srgb, var(--color-fondo) 60%, var(--color-primario)
+  );
 
-/* Titulo y logo sin efectos */
+  background-image:
+    radial-gradient(
+      ellipse at 50% 38%,
+      var(--luz-portada) 0%,
+      transparent 50%
+    ),
+    linear-gradient(
+      var(--cielo-arriba),
+      var(--cielo-centro) 60%,
+      var(--cielo-abajo)
+    );
+  background-attachment: fixed;
+}
+
+/* El mismo paisaje, adaptado al modo oscuro */
+body.oscuro {
+  --cielo-arriba: var(--color-fondo);
+  --cielo-centro: var(--color-superficie);
+  --cielo-abajo: var(--color-fondo);
+  --luz-portada: color-mix(
+    in srgb, var(--color-superficie) 88%, var(--color-primario)
+  );
+  --montana-lejana: color-mix(
+    in srgb, var(--color-fondo) 65%, var(--color-superficie)
+  );
+  --montana-cercana: var(--color-fondo);
+}
+
+/* Siluetas de montaña detrás del contenido */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+body::before {
+  height: 55vh;
+  background-color: var(--montana-lejana);
+  clip-path: polygon(
+    0 32%, 8% 23%, 12% 27%, 20% 10%, 29% 33%, 35% 26%,
+    45% 45%, 54% 37%, 63% 28%, 72% 12%, 82% 30%, 89% 24%,
+    100% 35%, 100% 100%, 0 100%
+  );
+}
+
+body::after {
+  height: 42vh;
+  background-color: var(--montana-cercana);
+  clip-path: polygon(
+    0 16%, 7% 9%, 17% 30%, 25% 25%, 35% 45%, 47% 60%,
+    59% 51%, 70% 37%, 81% 17%, 89% 24%, 97% 5%, 100% 9%,
+    100% 100%, 0 100%
+  );
+}
+
+/* El contenido y el pie quedan por delante del paisaje */
+main,
+.pie {
+  position: relative;
+  z-index: 1;
+}
+
+/* Título y logo sin animación */
 .portada {
   justify-items: center;
   text-align: center;
@@ -19,8 +98,7 @@
   width: min(95%, 44rem);
 }
 
-
-/* Botones que te llevan a las otras paginas */
+/* Accesos a Registro, Equipamiento y Rutas */
 .accesos {
   display: grid;
   gap: var(--espacio-m);
@@ -28,46 +106,52 @@
   border-top: 0;
 }
 
-/* En pantallas grandes, tres columnas */
 @media (min-width: 48rem) {
   .accesos {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-/* colores para los botones */
-.accesos .tarjeta {
-  color: var(--color-sobre-tarjeta);
-  background-color: var(--color-tarjeta);
-  border-color: var(--color-tarjeta);
-}
-
+/* Registro: primario; Equipamiento: secundario; Rutas: acento */
 .accesos .tarjeta:nth-child(1) {
   --color-tarjeta: var(--color-primario);
-  --color-sobre-tarjeta: var(--color-sobre-primario);
 }
 
 .accesos .tarjeta:nth-child(2) {
   --color-tarjeta: var(--color-secundario);
-  --color-sobre-tarjeta: var(--color-sobre-acento);
 }
 
 .accesos .tarjeta:nth-child(3) {
   --color-tarjeta: var(--color-acento);
-  --color-sobre-tarjeta: var(--color-sobre-acento);
 }
 
+/* Tarjetas con superficie del tema y un borde de color */
+.accesos .tarjeta {
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  border-color: var(--color-borde);
+  border-inline-start: 0.25rem solid var(--color-tarjeta);
+}
 
-/* Logo en grande y los botones sin opacidad, al deslizar los botones "empujan el logo" y se muestran */
+.accesos .tarjeta :is(h2, h3) {
+  color: color-mix(
+    in srgb, var(--color-texto) 65%, var(--color-tarjeta)
+  );
+}
+
+.accesos .tarjeta:hover,
+.accesos .tarjeta:focus-visible {
+  border-color: var(--color-tarjeta);
+}
+
+/* Al deslizar, el logo se encoge y aparecen los accesos */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll()) {
-    /* Altura del pie y recorrido de scroll para el efecto */
     body {
       --alto-pie: 3.5rem;
       min-height: 200svh;
     }
 
-    /* La escena ocupa la pantalla menos el pie, que queda fijo abajo */
     main {
       display: flex;
       flex-direction: column;
@@ -76,41 +160,24 @@
       height: calc(100svh - var(--alto-pie));
     }
 
-main::after {
-  content: "";
-  position: absolute;
-  bottom: var(--espacio-l);
-  left: 50%;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin-left: -1.25rem;
-  border-right: 0.375rem solid var(--color-acento);
-  border-bottom: 0.375rem solid var(--color-acento);
-  rotate: 45deg;
-  animation:
-    rebotar-flecha 1.6s ease-in-out infinite,
-    ocultar-flecha 1ms linear both;
-  animation-timeline: auto, scroll(root);
-  animation-range: normal, 0 15svh;
-}
-
-@keyframes rebotar-flecha {
-  50% {
-    translate: 0rem 0.75rem;
-  }
-}
-
-
-    @keyframes rebotar-flecha {
-      50% {
-        translate: 0rem 0.5rem;
-      }
-    }
-
-    @keyframes ocultar-flecha {
-      to {
-        opacity: 0;
-      }
+    /* Flecha que indica que se puede bajar */
+    main::after {
+      content: "";
+      position: absolute;
+      bottom: var(--espacio-l);
+      left: 50%;
+      width: 2.5rem;
+      height: 2.5rem;
+      margin-left: -1.25rem;
+      border-right: 0.375rem solid var(--color-acento);
+      border-bottom: 0.375rem solid var(--color-acento);
+      rotate: 45deg;
+      pointer-events: none;
+      animation:
+        rebotar-flecha 1.6s ease-in-out infinite,
+        ocultar-flecha 1ms linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 15svh;
     }
 
     .portada {
@@ -122,7 +189,6 @@ main::after {
       min-height: 0;
     }
 
-    /* El logo ocupa todo el espacio libre debajo de el título y la frase */
     .portada img {
       order: 3;
       flex: 1;
@@ -130,22 +196,11 @@ main::after {
       width: 100%;
       max-width: 60rem;
       object-fit: contain;
-      animation: encoger-logo linear both;
-      animation-duration: 1ms; /* necesario en Firefox */
+      animation: encoger-logo 1ms linear both;
       animation-timeline: scroll(root);
       animation-range: 0 60svh;
     }
 
-    @keyframes encoger-logo {
-      from {
-        max-height: calc(100svh - 16rem);
-      }
-      to {
-        max-height: var(--logo-final);
-      }
-    }
-
-    /* Botones abajo y ocupan el espacio */
     .accesos {
       position: absolute;
       inset-inline: var(--espacio-m);
@@ -153,31 +208,17 @@ main::after {
       z-index: 1;
     }
 
-    .tarjeta {
+    .accesos .tarjeta {
       transform-origin: bottom center;
-      animation: crecer-tarjeta linear both;
-      animation-duration: 1ms;
+      animation: crecer-tarjeta 1ms linear both;
       animation-timeline: scroll(root);
       animation-range: 0 60svh;
     }
 
-    @keyframes crecer-tarjeta {
-      from {
-        opacity: 0;
-        scale: 0.2;
-        visibility: hidden;
-      }
-      to {
-        opacity: 1;
-        scale: 1;
-        visibility: visible;
-      }
-    }
-
-    /* El pie no se mezcla con los botones */
+    /* Pie fijo durante la animación */
     .pie {
       position: fixed;
-      inset: auto 0 0 0;
+      inset: auto 0 0;
       display: grid;
       place-items: center;
       height: var(--alto-pie);
@@ -190,5 +231,41 @@ main::after {
         --logo-final: max(10rem, calc(100svh - 25.5rem));
       }
     }
+  }
+}
+
+@keyframes rebotar-flecha {
+  50% {
+    translate: 0 0.5rem;
+  }
+}
+
+@keyframes ocultar-flecha {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes encoger-logo {
+  from {
+    max-height: calc(100svh - 16rem);
+  }
+
+  to {
+    max-height: var(--logo-final);
+  }
+}
+
+@keyframes crecer-tarjeta {
+  from {
+    opacity: 0;
+    scale: 0.2;
+    visibility: hidden;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+    visibility: visible;
   }
 }

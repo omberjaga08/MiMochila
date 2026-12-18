@@ -446,3 +446,48 @@ tbody tr:hover {
     padding: var(--espacio-s) var(--espacio-l);
   }
 }
+/* La página ocupa como mínimo toda la ventana */
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+
+/* Si sobra espacio, queda antes del pie, nunca debajo */
+.pie {
+  margin-block-start: auto;
+  margin-block-end: 0;
+}
+/* Montañas de fondo comunes a todas las páginas */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  height: clamp(45vh, 30vw, 70vh);
+  background-color: color-mix(in srgb, var(--color-secundario) 35%, var(--color-fondo));
+  clip-path: polygon(
+    0 100%, 0 62%, 12% 40%, 24% 58%, 38% 25%, 52% 55%,
+    66% 32%, 80% 56%, 92% 38%, 100% 55%, 100% 100%
+  );
+}
+
+/* Cadena cercana */
+body::after {
+  height: clamp(30vh, 20vw, 48vh);
+  background-color: color-mix(in srgb, var(--color-primario) 45%, var(--color-fondo));
+  clip-path: polygon(
+    0 100%, 0 70%, 15% 45%, 30% 68%, 48% 35%, 63% 66%,
+    80% 42%, 100% 70%, 100% 100%
+  );
+}
